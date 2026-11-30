@@ -36,6 +36,12 @@ class SettingsScreen extends ConsumerWidget {
           if (kDebugMode) ...[
             const Divider(),
             ListTile(
+              leading: const Icon(Icons.tune),
+              title: const Text('AI logic debug panel (debug only)'),
+              subtitle: const Text('Change mood inputs and watch the prompt choice update'),
+              onTap: () => context.push('/debug/ai'),
+            ),
+            ListTile(
               leading: const Icon(Icons.science_outlined),
               title: const Text('Add sample moods (debug only)'),
               subtitle: const Text('Fills the last 2 weeks so Trends has data to show'),

@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'screens/ai_debug_screen.dart';
 import 'screens/entry_editor_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/journal_screen.dart';
@@ -40,6 +41,7 @@ final appRouter = GoRouter(
       builder: (_, s) => EntryEditorScreen(entryId: s.pathParameters['id']!),
     ),
     GoRoute(path: '/reminders', builder: (_, __) => const RemindersScreen()),
+    GoRoute(path: '/debug/ai', builder: (_, __) => const AiDebugScreen()),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _NavShell(shell: shell),
       branches: [
