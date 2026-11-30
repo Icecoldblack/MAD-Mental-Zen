@@ -32,11 +32,14 @@ class FirestoreMoodRepository implements MoodRepository {
 
   @override
   Stream<List<Mood>> watchRecent(String uid, {int days = 30}) {
+    // Filter on the stored 'date' field (yyyy-MM-dd sorts like a date) and
+    // sort on the device. A single field range needs no composite index.
+    final since = Mood.dateKey(DateTime.now().subtract(Duration(days: days - 1)));
     return _moods(uid)
-        .orderBy(FieldPath.documentId, descending: true)
-        .limit(days)
+        .where('date', isGreaterThanOrEqualTo: since)
         .snapshots()
-        .map((q) => q.docs.map((d) => Mood.fromMap(d.id, d.data())).toList());
+        .map((q) => q.docs.map((d) => Mood.fromMap(d.id, d.data())).toList()
+          ..sort((a, b) => b.id.compareTo(a.id)));
   }
 
   @override

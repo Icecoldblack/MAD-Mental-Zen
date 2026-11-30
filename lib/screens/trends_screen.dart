@@ -23,7 +23,12 @@ class _TrendsScreenState extends ConsumerState<TrendsScreen> {
       appBar: AppBar(title: const Text('Trends')),
       body: moods.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('Could not load your moods.')),
+        error: (e, __) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text('Could not load your moods.\n\n$e', textAlign: TextAlign.center),
+          ),
+        ),
         data: (list) => TrendsView(
           trends: MoodTrends.build(list, DateTime.now(), days: _days),
           days: _days,
