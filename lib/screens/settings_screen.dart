@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../data/providers.dart';
 import '../data/sample_data.dart';
 import '../services/auth_service.dart';
+import '../services/crash_reporting.dart';
 
 /// Screen 10: Settings / privacy. Export and delete data come in #12.
 class SettingsScreen extends ConsumerWidget {
@@ -40,6 +41,25 @@ class SettingsScreen extends ConsumerWidget {
               title: const Text('AI logic debug panel (debug only)'),
               subtitle: const Text('Change mood inputs and watch the prompt choice update'),
               onTap: () => context.push('/debug/ai'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.bug_report_outlined),
+              title: const Text('Force a test crash (debug only)'),
+              subtitle: const Text('Android only. Reopen the app, then check the Crashlytics console'),
+              onTap: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (c) => AlertDialog(
+                    title: const Text('Crash the app?'),
+                    content: const Text('The app will close right away so Crashlytics can record a test crash.'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+                      FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Crash')),
+                    ],
+                  ),
+                );
+                if (ok == true) forceTestCrash();
+              },
             ),
             ListTile(
               leading: const Icon(Icons.science_outlined),

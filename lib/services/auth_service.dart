@@ -1,6 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import 'analytics_service.dart';
+
 /// Wraps Firebase Auth so screens and tests do not talk to it directly (#2).
 class AuthService {
   AuthService._();
@@ -11,11 +13,15 @@ class AuthService {
   User? get currentUser => _auth.currentUser;
   Stream<User?> get authChanges => _auth.authStateChanges();
 
-  Future<void> signIn(String email, String password) =>
-      _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+  Future<void> signIn(String email, String password) async {
+    await _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+    await Analytics.login('email');
+  }
 
-  Future<void> signUp(String email, String password) =>
-      _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
+  Future<void> signUp(String email, String password) async {
+    await _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
+    await Analytics.signUp();
+  }
 
   Future<void> sendPasswordReset(String email) =>
       _auth.sendPasswordResetEmail(email: email.trim());
@@ -29,6 +35,7 @@ class AuthService {
       idToken: tokens.idToken,
     );
     await _auth.signInWithCredential(credential);
+    await Analytics.login('google');
   }
 
   Future<void> signOut() async {

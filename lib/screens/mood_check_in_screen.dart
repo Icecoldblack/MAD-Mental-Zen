@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../data/providers.dart';
 import '../models/mood.dart';
+import '../services/analytics_service.dart';
 
 /// Screen 4: Mood Check In (#5).
 /// One mood per day on a 1 to 5 scale with optional tags and a note.
@@ -62,6 +63,7 @@ class _MoodCheckInScreenState extends ConsumerState<MoodCheckInScreen> {
         note: _note.text.trim(),
       );
       await ref.read(moodRepositoryProvider).save(uid, mood);
+      Analytics.moodLogged(score: mood.score, tagCount: mood.tags.length, update: alreadyLogged);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(alreadyLogged ? 'Check in updated.' : 'Check in saved.')),

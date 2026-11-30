@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../data/entry_repository.dart';
 import '../data/providers.dart';
 import '../models/entry.dart';
+import '../services/analytics_service.dart';
 
 /// Screen 6: Entry editor (#7).
 /// Autosaves a moment after typing stops. Saves go to the device first and
@@ -35,6 +36,7 @@ class _EntryEditorScreenState extends ConsumerState<EntryEditorScreen> {
   SyncState? _status;
   bool _loaded = false;
   bool _deleting = false;
+  bool _loggedCreate = false;
   String? _error;
 
   @override
@@ -83,6 +85,10 @@ class _EntryEditorScreenState extends ConsumerState<EntryEditorScreen> {
     if (next.isEmpty && _isNew) return; // do not create blank entries
     try {
       _repo.save(_uid, next);
+      if (_isNew && !_loggedCreate) {
+        _loggedCreate = true;
+        Analytics.entryCreated();
+      }
       _entry = next;
       _error = null;
     } on ArgumentError {

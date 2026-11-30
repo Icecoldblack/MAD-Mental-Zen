@@ -4,10 +4,14 @@ import 'package:go_router/go_router.dart';
 
 import '../data/providers.dart';
 import '../models/mood.dart';
+import '../services/analytics_service.dart';
 import '../widgets/prompt_card.dart';
 
 /// Screen 3: Home dashboard. Today's mood card and streak (#5).
 /// Also shows the AI reflective prompt card (#13).
+/// Keeps prompt_shown to one Analytics event per prompt per day.
+String? _lastShownKey;
+
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -17,6 +21,13 @@ class HomeScreen extends ConsumerWidget {
     final recent = ref.watch(recentMoodsProvider).valueOrNull ?? const [];
     final streak = currentStreak(recent, DateTime.now());
     final suggestion = ref.watch(promptSuggestionProvider);
+    if (suggestion != null) {
+      final key = '${Mood.dateKey(DateTime.now())}-${suggestion.kind.name}-${suggestion.category.name}';
+      if (key != _lastShownKey) {
+        _lastShownKey = key;
+        Analytics.promptShown(kind: suggestion.kind.name, category: suggestion.category.name);
+      }
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Home')),
@@ -46,6 +57,7 @@ class HomeScreen extends ConsumerWidget {
                 if (uid == null) return;
                 try {
                   await ref.read(promptFeedbackRepositoryProvider).rate(uid, suggestion, helpful);
+                  Analytics.promptRated(category: suggestion.category.name, helpful: helpful);
                 } catch (_) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(

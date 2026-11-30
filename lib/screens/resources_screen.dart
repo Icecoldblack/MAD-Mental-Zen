@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/providers.dart';
 import '../models/resource.dart';
+import '../services/analytics_service.dart';
 
 /// Screen 8: Resources (#9). Category filters, a Saved filter, the 988 crisis
 /// card always on top, sources on every card, and a non clinical note.
@@ -190,7 +191,10 @@ class _ResourceCard extends StatelessWidget {
         title: Text(resource.title),
         subtitle: Text('${resource.summary}\n${resource.category}  |  Source: ${resource.source}'),
         isThreeLine: true,
-        onTap: () => _open(context, resource.url),
+        onTap: () {
+          Analytics.resourceOpened(resource.id);
+          _open(context, resource.url);
+        },
         trailing: IconButton(
           tooltip: saved ? 'Remove from saved' : 'Save',
           icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
