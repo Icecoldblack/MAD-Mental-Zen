@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/entry.dart';
 import '../models/mood.dart';
+import '../services/remote_config_service.dart';
 import '../ai/prompt_engine.dart';
 import 'entry_repository.dart';
 import 'favorites_repository.dart';
@@ -81,6 +82,7 @@ final promptRatingProvider = StreamProvider<bool?>((ref) {
   return ref.watch(promptFeedbackRepositoryProvider).watchToday(uid);
 });
 
-/// Feature flag for the AI prompt card. Always on for now; Remote Config
-/// will control it in #16.
-final remotePromptCardEnabledProvider = Provider<bool>((ref) => true);
+/// Feature flag for the AI prompt card, controlled by Remote Config (#16).
+final remotePromptCardEnabledProvider = Provider<bool>(
+  (ref) => ref.watch(appFlagsProvider).valueOrNull?.showAiPromptCard ?? true,
+);
