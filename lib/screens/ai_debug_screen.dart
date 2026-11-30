@@ -70,7 +70,6 @@ class _AiDebugScreenState extends State<AiDebugScreen> {
     ];
     final f = MoodFeatures.from(moods, today);
     final s = PromptEngine.fromFeatures(f, today);
-    String fmt(double? v) => v == null ? 'n/a' : v.toStringAsFixed(2);
 
     return Scaffold(
       appBar: AppBar(title: const Text('AI logic debug panel')),
@@ -85,26 +84,18 @@ class _AiDebugScreenState extends State<AiDebugScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                'Inputs used: ${f.logged} check ins in 14 days\n'
-                'Last 7 days avg: ${fmt(f.recentAvg)}   Prior 7 avg: ${fmt(f.priorAvg)}\n'
-                'Trend: ${fmt(f.trend)}   Volatility: ${fmt(f.volatility)}\n'
-                'Low day tags: ${f.lowTagCounts.isEmpty ? 'none' : f.lowTagCounts}\n'
-                'Result: ${s.kind.name} / ${s.category.name}',
-                key: const Key('debug-features'),
-              ),
-            ),
-          ),
+          _WhatItSees(features: f, suggestion: s),
+          const SizedBox(height: 8),
           PromptCard(suggestion: s, rating: null, onRate: (_) {}),
           const SizedBox(height: 12),
-          Text('Days (0 = no check in)', style: Theme.of(context).textTheme.titleSmall),
+          Text('Mood for each day', style: Theme.of(context).textTheme.titleSmall),
+          Text('Slide to set a score from 1 to 5. All the way left means no check in. '
+              'Tap the tag icon to add tags.',
+              style: Theme.of(context).textTheme.bodySmall),
           for (var i = 0; i < 14; i++)
             Row(
               children: [
-                SizedBox(width: 64, child: Text(i == 0 ? 'Today' : '$i d ago')),
+                SizedBox(width: 72, child: Text(i == 0 ? 'Today' : i == 1 ? 'Yesterday' : '$i days ago')),
                 Expanded(
                   child: Slider(
                     value: _scores[i].toDouble(),
@@ -113,6 +104,11 @@ class _AiDebugScreenState extends State<AiDebugScreen> {
                     label: _scores[i] == 0 ? 'none' : '${_scores[i]}',
                     onChanged: (v) => setState(() => _scores[i] = v.round()),
                   ),
+                ),
+                SizedBox(
+                  width: 44,
+                  child: Text(_scores[i] == 0 ? 'none' : '${_scores[i]}',
+                      textAlign: TextAlign.center),
                 ),
                 PopupMenuButton<String>(
                   tooltip: 'Tags',
@@ -132,6 +128,79 @@ class _AiDebugScreenState extends State<AiDebugScreen> {
               ],
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Plain language summary of what the engine looked at and what it decided.
+class _WhatItSees extends StatelessWidget {
+  const _WhatItSees({required this.features, required this.suggestion});
+  final MoodFeatures features;
+  final PromptSuggestion suggestion;
+
+  String get _trend {
+    final t = features.trend;
+    if (t == null) return 'Need check ins in both weeks to compare';
+    if (t <= -PromptEngine.trendThreshold) return 'Lower this week (down ${(-t).toStringAsFixed(1)})';
+    if (t >= PromptEngine.trendThreshold) return 'Higher this week (up ${t.toStringAsFixed(1)})';
+    return 'About the same';
+  }
+
+  String get _swings {
+    final v = features.volatility;
+    if (features.logged < 2) return 'Not enough check ins';
+    if (v >= PromptEngine.volatilityThreshold) return 'A lot of ups and downs';
+    if (v >= 0.7) return 'Some ups and downs';
+    return 'Steady';
+  }
+
+  String get _tags {
+    if (features.lowTagCounts.isEmpty) return 'None';
+    final list = features.lowTagCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    return list.map((e) => '${e.key} (${e.value} day${e.value == 1 ? '' : 's'})').join(', ');
+  }
+
+  String get _decision => switch (suggestion.kind) {
+        SuggestionKind.crisis => 'Show support resources instead of a prompt',
+        SuggestionKind.baseline => 'Not enough data, so use the daily prompt',
+        SuggestionKind.ai => 'Pick a ${suggestion.category.name} prompt',
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    Widget row(IconData icon, String label, String value) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 20),
+              const SizedBox(width: 10),
+              SizedBox(width: 120, child: Text(label, style: text.labelLarge)),
+              Expanded(child: Text(value)),
+            ],
+          ),
+        );
+
+    return Card(
+      key: const Key('debug-features'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('What the AI looks at', style: text.titleSmall),
+            const SizedBox(height: 6),
+            row(Icons.event_available, 'Check ins',
+                '${features.logged} of the last 14 days (needs ${PromptEngine.minLogs})'),
+            row(Icons.trending_flat, 'This week vs last', _trend),
+            row(Icons.ssid_chart, 'Mood swings', _swings),
+            row(Icons.label_outline, 'Tags on low days', _tags),
+            const Divider(),
+            row(Icons.lightbulb_outline, 'Decision', _decision),
+          ],
+        ),
       ),
     );
   }
