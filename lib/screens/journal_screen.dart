@@ -7,6 +7,7 @@ import '../data/providers.dart';
 import '../models/entry.dart';
 
 /// Screen 5: Journal list (#6). Newest first, keyword search, empty state.
+/// New entries are started from Home, so there is no add button here.
 class JournalScreen extends ConsumerStatefulWidget {
   const JournalScreen({super.key});
 
@@ -22,11 +23,6 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final entries = ref.watch(entriesProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Journal')),
-      floatingActionButton: FloatingActionButton(
-        tooltip: 'New entry',
-        onPressed: () => context.push('/entry/new'),
-        child: const Icon(Icons.add),
-      ),
       body: Column(
         children: [
           Padding(
@@ -69,12 +65,12 @@ class JournalList extends StatelessWidget {
     if (entries.isEmpty) {
       return _Message(
         icon: searching ? Icons.search_off : Icons.menu_book_outlined,
-        text: searching ? 'No entries match your search.' : 'No entries yet. Tap + to write.',
+        text: searching ? 'No entries match your search.' : 'No entries yet. Tap New entry on Home to write one.',
       );
     }
     final fmt = DateFormat('MMM d, yyyy');
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       itemCount: entries.length,
       separatorBuilder: (_, __) => const SizedBox(height: 8),
       itemBuilder: (context, i) {

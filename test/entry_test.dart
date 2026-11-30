@@ -45,7 +45,7 @@ void main() {
 
     testWidgets('shows empty state when there are no entries', (tester) async {
       await tester.pumpWidget(host([]));
-      expect(find.text('No entries yet. Tap + to write.'), findsOneWidget);
+      expect(find.text('No entries yet. Tap New entry on Home to write one.'), findsOneWidget);
     });
 
     testWidgets('shows no results message while searching', (tester) async {
