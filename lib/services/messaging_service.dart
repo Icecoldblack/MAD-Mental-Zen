@@ -33,7 +33,10 @@ class MessagingService {
     try {
       return await registered;
     } on TimeoutException {
-      return null;
+      // If this device was already registered, onRegistered may not fire
+      // again, so fall back to reading the current token.
+      // ignore: deprecated_member_use
+      return m.getToken();
     }
   }
 
