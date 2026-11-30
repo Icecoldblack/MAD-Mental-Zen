@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/entry.dart';
 import '../models/mood.dart';
+import '../models/reminder.dart';
 import '../services/remote_config_service.dart';
 import '../ai/prompt_engine.dart';
 import 'entry_repository.dart';
 import 'favorites_repository.dart';
 import 'prompt_feedback_repository.dart';
+import 'reminder_repository.dart';
 import 'mood_repository.dart';
 
 /// Current signed in user id, or null.
@@ -86,3 +88,13 @@ final promptRatingProvider = StreamProvider<bool?>((ref) {
 final remotePromptCardEnabledProvider = Provider<bool>(
   (ref) => ref.watch(appFlagsProvider).valueOrNull?.showAiPromptCard ?? true,
 );
+
+final reminderRepositoryProvider =
+    Provider<ReminderRepository>((ref) => FirestoreReminderRepository());
+
+/// Reminder settings for the signed in user (#11).
+final reminderSettingsProvider = StreamProvider<ReminderSettings>((ref) {
+  final uid = ref.watch(uidProvider).valueOrNull;
+  if (uid == null) return Stream.value(const ReminderSettings());
+  return ref.watch(reminderRepositoryProvider).watch(uid);
+});
