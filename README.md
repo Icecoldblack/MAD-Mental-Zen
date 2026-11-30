@@ -35,6 +35,34 @@ flutter test
 
 Work is tracked in GitHub Issues (#1 to #19). Commits reference their issue number.
 
+## Featured AI Logic
+
+**What it does:** suggests one reflective journaling prompt per day on Home, with a plain language reason ("Your mood dipped on 3 days tagged School") and a Helpful? Yes / No rating.
+
+| | |
+|---|---|
+| **Inputs** | Last 14 days of mood scores (1 to 5), mood tags, dates. Journal text is never used. |
+| **Output** | A prompt from a vetted bank of 35 prompts in 6 categories, plus the reason it was chosen. |
+| **Method** | Explainable rules in `lib/ai/prompt_engine.dart`: crisis guard, minimum data check, low day tags, week over week trend, volatility. Runs on the device, no external API. |
+| **Baseline** | A fixed daily prompt: "What's one thing on your mind today?" |
+| **Fallbacks** | Fewer than 5 check ins: baseline prompt with "Not enough data yet". Last 3 check ins all 1: no prompt, shows 988 and Resources instead. |
+| **Privacy** | Only scores, tags and dates are read. Ratings store the category and reason, never journal text. |
+
+### Evaluation
+
+Fixed set of 20 hand labeled mood histories in `test/fixtures/ai_eval_cases.json`. Metric: **relevance@1**, the share of cases where the chosen prompt category matches the expected one.
+
+| | relevance@1 |
+|---|---|
+| Rule based engine | **95% (19/20)** |
+| Fixed prompt baseline | 15% (3/20) |
+
+Reproduce: `flutter test test/ai_eval_test.dart` (prints the numbers).
+
+**Failure case:** `lonely_untagged`, a week of steady 2s with no tags from a user who felt lonely. Without tags the engine cannot tell the low mood is social, so it gives a gratitude prompt. This is the main limitation: the engine depends on users tagging their check ins.
+
+**Live demo:** in a debug build, Settings > AI logic debug panel lets you change each day's score and tags and watch the features, category and reason update.
+
 ## AI usage
 
 See [AI_Usage_Log.md](AI_Usage_Log.md).
