@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import 'analytics_service.dart';
@@ -62,6 +63,8 @@ class AuthService {
           return 'No connection. Check your internet and try again.';
       }
     }
+    // In debug builds, show the real error so setup problems are easy to spot.
+    if (kDebugMode) return 'Something went wrong: $error';
     return 'Something went wrong. Please try again.';
   }
 }

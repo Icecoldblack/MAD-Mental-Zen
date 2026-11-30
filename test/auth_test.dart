@@ -23,8 +23,9 @@ void main() {
     });
 
     test('unknown errors get a generic message', () {
-      expect(msg('something-new'), 'Something went wrong. Please try again.');
-      expect(AuthService.messageFor(Exception('boom')), 'Something went wrong. Please try again.');
+      // Tests run in debug mode, so the real error is included.
+      expect(msg('something-new'), startsWith('Something went wrong'));
+      expect(AuthService.messageFor(Exception('boom')), contains('boom'));
     });
   });
 

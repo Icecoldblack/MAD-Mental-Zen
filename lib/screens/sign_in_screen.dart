@@ -32,7 +32,8 @@ class _SignInScreenState extends State<SignInScreen> {
     });
     try {
       await action();
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('Auth error: $e\n$st');
       setState(() => _error = AuthService.messageFor(e));
     } finally {
       if (mounted) setState(() => _busy = false);
