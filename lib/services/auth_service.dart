@@ -8,7 +8,8 @@ class AuthService {
   AuthService._();
   static final instance = AuthService._();
 
-  final _auth = FirebaseAuth.instance;
+  // Looked up when used, so tests can build screens without starting Firebase.
+  FirebaseAuth get _auth => FirebaseAuth.instance;
 
   User? get currentUser => _auth.currentUser;
   Stream<User?> get authChanges => _auth.authStateChanges();
