@@ -36,8 +36,10 @@ flutter test
 Firestore and Storage rules are tested against the local emulators (needs Java 11+ and the Firebase CLI):
 
 ```
-npm --prefix rules-tests install
-firebase emulators:exec --only firestore,storage --project demo-mental-zen "npm --prefix rules-tests test"
+cd rules-tests
+npm install
+cd ..
+firebase emulators:exec --only firestore,storage --project demo-mental-zen "cd rules-tests && npm test"
 ```
 
 They cover the owner path, another user, signed out users, invalid scores and dates, length limits, unknown collections, and Storage file type and size limits.

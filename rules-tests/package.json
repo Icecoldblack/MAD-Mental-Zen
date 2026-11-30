@@ -1,7 +1,7 @@
 {
   "name": "mental-zen-rules-tests",
   "private": true,
-  "description": "Firestore and Storage security rules tests (#3). Run with: firebase emulators:exec --only firestore,storage \"npm --prefix rules-tests test\"",
+  "description": "Firestore and Storage security rules tests (#3). Run from the project root: firebase emulators:exec --only firestore,storage --project demo-mental-zen \"cd rules-tests && npm test\"",
   "scripts": {
     "test": "node --test"
   },
