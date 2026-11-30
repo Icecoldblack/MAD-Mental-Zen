@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/entry.dart';
 import '../models/mood.dart';
+import '../ai/prompt_engine.dart';
 import 'entry_repository.dart';
 import 'favorites_repository.dart';
+import 'prompt_feedback_repository.dart';
 import 'mood_repository.dart';
 
 /// Current signed in user id, or null.
@@ -62,3 +64,23 @@ final favoritesProvider = StreamProvider<Set<String>>((ref) {
   if (uid == null) return Stream.value(const {});
   return ref.watch(favoritesRepositoryProvider).watch(uid);
 });
+
+final promptFeedbackRepositoryProvider =
+    Provider<PromptFeedbackRepository>((ref) => FirestorePromptFeedbackRepository());
+
+/// Today's reflective prompt from the last 14 days of moods (#13).
+final promptSuggestionProvider = Provider<PromptSuggestion?>((ref) {
+  final moods = ref.watch(recentMoodsProvider);
+  return moods.whenOrNull(data: (list) => PromptEngine.suggest(list, DateTime.now()));
+});
+
+/// Whether today's prompt was rated helpful (null = not rated yet).
+final promptRatingProvider = StreamProvider<bool?>((ref) {
+  final uid = ref.watch(uidProvider).valueOrNull;
+  if (uid == null) return Stream.value(null);
+  return ref.watch(promptFeedbackRepositoryProvider).watchToday(uid);
+});
+
+/// Feature flag for the AI prompt card. Always on for now; Remote Config
+/// will control it in #16.
+final remotePromptCardEnabledProvider = Provider<bool>((ref) => true);

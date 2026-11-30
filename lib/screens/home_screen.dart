@@ -4,9 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../data/providers.dart';
 import '../models/mood.dart';
+import '../widgets/prompt_card.dart';
 
 /// Screen 3: Home dashboard. Today's mood card and streak (#5).
-/// The AI prompt card is added in #13.
+/// Also shows the AI reflective prompt card (#13).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -15,6 +16,7 @@ class HomeScreen extends ConsumerWidget {
     final today = ref.watch(todayMoodProvider);
     final recent = ref.watch(recentMoodsProvider).valueOrNull ?? const [];
     final streak = currentStreak(recent, DateTime.now());
+    final suggestion = ref.watch(promptSuggestionProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Home')),
@@ -35,6 +37,24 @@ class HomeScreen extends ConsumerWidget {
                 ? 'No streak yet. Log today to start one.'
                 : 'Streak: $streak day${streak == 1 ? '' : 's'} of check ins'),
           ),
+          if (suggestion != null && ref.watch(remotePromptCardEnabledProvider))
+            PromptCard(
+              suggestion: suggestion,
+              rating: ref.watch(promptRatingProvider).valueOrNull,
+              onRate: (helpful) async {
+                final uid = ref.read(uidProvider).valueOrNull;
+                if (uid == null) return;
+                try {
+                  await ref.read(promptFeedbackRepositoryProvider).rate(uid, suggestion, helpful);
+                } catch (_) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Could not save your rating.')),
+                    );
+                  }
+                }
+              },
+            ),
           const SizedBox(height: 8),
           Row(
             children: [
