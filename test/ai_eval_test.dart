@@ -44,8 +44,10 @@ void main() {
     // ignore: avoid_print
     print('AI eval on $n cases: engine relevance@1 = ${(engineHits / n * 100).round()}% '
         '($engineHits/$n), baseline = ${(baselineHits / n * 100).round()}% ($baselineHits/$n)');
-    // ignore: avoid_print
-    for (final m in misses) print('  miss -> $m');
+    for (final m in misses) {
+      // ignore: avoid_print
+      print('  miss -> $m');
+    }
 
     expect(n, 20);
     expect(engineHits, greaterThan(baselineHits));
