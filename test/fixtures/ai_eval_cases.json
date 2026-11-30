@@ -1,0 +1,993 @@
+{
+ "note": "Fixed evaluation set for the Featured AI Logic (#14). Each history lists check ins by days ago from the evaluation date. 'expected' is the hand labeled prompt category; 'general' means the baseline or crisis path is the right answer.",
+ "cases": [
+  {
+   "id": "steady_ok",
+   "description": "Steady 3s, no tags",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 7,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 8,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 9,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "gratitude"
+  },
+  {
+   "id": "steady_good",
+   "description": "Steady 4s",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 7,
+     "score": 4,
+     "tags": []
+    }
+   ],
+   "expected": "wins"
+  },
+  {
+   "id": "rising",
+   "description": "Rising from 2s to 4s",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 7,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 8,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 9,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 10,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 11,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 12,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 13,
+     "score": 2,
+     "tags": []
+    }
+   ],
+   "expected": "wins"
+  },
+  {
+   "id": "declining",
+   "description": "Falling from 4s to 2s, no tags",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 7,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 8,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 9,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 10,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 11,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 12,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 13,
+     "score": 4,
+     "tags": []
+    }
+   ],
+   "expected": "stress"
+  },
+  {
+   "id": "sleep_lows",
+   "description": "Low days tagged Sleep",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 2,
+     "tags": [
+      "Sleep"
+     ]
+    },
+    {
+     "daysAgo": 1,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 2,
+     "tags": [
+      "Sleep"
+     ]
+    },
+    {
+     "daysAgo": 3,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 7,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "sleep"
+  },
+  {
+   "id": "school_lows",
+   "description": "Low days tagged School",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 2,
+     "tags": [
+      "School"
+     ]
+    },
+    {
+     "daysAgo": 2,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 2,
+     "tags": [
+      "School"
+     ]
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 1,
+     "tags": [
+      "School"
+     ]
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 7,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "stress"
+  },
+  {
+   "id": "work_lows",
+   "description": "Low days tagged Work",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 2,
+     "tags": [
+      "Work"
+     ]
+    },
+    {
+     "daysAgo": 3,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 2,
+     "tags": [
+      "Work"
+     ]
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "stress"
+  },
+  {
+   "id": "social_lows",
+   "description": "Low days tagged Social",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 2,
+     "tags": [
+      "Social"
+     ]
+    },
+    {
+     "daysAgo": 2,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 2,
+     "tags": [
+      "Social"
+     ]
+    },
+    {
+     "daysAgo": 5,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "social"
+  },
+  {
+   "id": "too_few",
+   "description": "Only 3 check ins",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 4,
+     "tags": []
+    }
+   ],
+   "expected": "general"
+  },
+  {
+   "id": "four_logs",
+   "description": "Only 4 check ins",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "general"
+  },
+  {
+   "id": "crisis",
+   "description": "Last three check ins all 1",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 1,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 1,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 1,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "general"
+  },
+  {
+   "id": "volatile",
+   "description": "Up and down, no tags",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 1,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 5,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 1,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 5,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 5,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 1,
+     "tags": []
+    },
+    {
+     "daysAgo": 7,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 8,
+     "score": 1,
+     "tags": []
+    },
+    {
+     "daysAgo": 9,
+     "score": 5,
+     "tags": []
+    }
+   ],
+   "expected": "stress"
+  },
+  {
+   "id": "mixed_tags",
+   "description": "Sleep twice, School once on low days",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 2,
+     "tags": [
+      "Sleep"
+     ]
+    },
+    {
+     "daysAgo": 1,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 2,
+     "tags": [
+      "Sleep",
+      "School"
+     ]
+    },
+    {
+     "daysAgo": 3,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "sleep"
+  },
+  {
+   "id": "one_low_tag",
+   "description": "One low School day only",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 2,
+     "tags": [
+      "School"
+     ]
+    },
+    {
+     "daysAgo": 3,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "gratitude"
+  },
+  {
+   "id": "high_with_tag",
+   "description": "High days tagged School (not low)",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 5,
+     "tags": [
+      "School"
+     ]
+    },
+    {
+     "daysAgo": 1,
+     "score": 4,
+     "tags": [
+      "School"
+     ]
+    },
+    {
+     "daysAgo": 2,
+     "score": 5,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 4,
+     "tags": []
+    }
+   ],
+   "expected": "wins"
+  },
+  {
+   "id": "gaps_steady",
+   "description": "Steady 3s with many gaps",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 8,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "gratitude"
+  },
+  {
+   "id": "recent_dip_small",
+   "description": "Slight dip, under threshold",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 7,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 8,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 9,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 10,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 11,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 12,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 13,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "gratitude"
+  },
+  {
+   "id": "good_recent_only",
+   "description": "Only this week logged, average 4.2",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 5,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 4,
+     "tags": []
+    }
+   ],
+   "expected": "wins"
+  },
+  {
+   "id": "lonely_untagged",
+   "description": "Low and steady, no tags (user felt lonely)",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 4,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 2,
+     "tags": []
+    }
+   ],
+   "expected": "social"
+  },
+  {
+   "id": "sleep_vs_mood_up",
+   "description": "Sleep lows but mood rising",
+   "history": [
+    {
+     "daysAgo": 0,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 1,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 2,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 3,
+     "score": 2,
+     "tags": [
+      "Sleep"
+     ]
+    },
+    {
+     "daysAgo": 4,
+     "score": 4,
+     "tags": []
+    },
+    {
+     "daysAgo": 5,
+     "score": 3,
+     "tags": []
+    },
+    {
+     "daysAgo": 6,
+     "score": 2,
+     "tags": [
+      "Sleep"
+     ]
+    },
+    {
+     "daysAgo": 7,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 8,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 9,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 10,
+     "score": 2,
+     "tags": []
+    },
+    {
+     "daysAgo": 11,
+     "score": 3,
+     "tags": []
+    }
+   ],
+   "expected": "sleep"
+  }
+ ]
+}
