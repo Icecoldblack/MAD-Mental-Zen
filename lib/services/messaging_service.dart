@@ -26,7 +26,15 @@ class MessagingService {
     final perm = await m.requestPermission();
     if (perm.authorizationStatus == AuthorizationStatus.denied) return null;
     await m.subscribeToTopic(topic);
-    return m.getToken();
+    // register() reports the device id through onRegistered (replaces the
+    // deprecated getToken). Listen first so the event is not missed.
+    final registered = m.onRegistered.first.timeout(const Duration(seconds: 15));
+    await m.register();
+    try {
+      return await registered;
+    } on TimeoutException {
+      return null;
+    }
   }
 
   static Future<void> disable() async {
