@@ -1,5 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mental_zen/models/reminder.dart';
+import 'package:mental_zen/screens/reminders_screen.dart';
 
 void main() {
   const on = ReminderSettings(enabled: true, hour: 20, minute: 30);
@@ -56,5 +58,39 @@ void main() {
     expect(back.days, {1, 3});
     expect(back.maxPerDay, 2);
     expect(back.enabled, isTrue);
+  });
+
+  group('ReminderForm', () {
+    Widget host(ReminderSettings s, ValueChanged<ReminderSettings> onChanged) => MaterialApp(
+          home: Scaffold(
+            body: ReminderForm(
+              settings: s,
+              loggedToday: false,
+              saving: false,
+              onChanged: onChanged,
+              onSave: () {},
+            ),
+          ),
+        );
+
+    testWidgets('explains why no reminder is sent when turned off', (tester) async {
+      await tester.pumpWidget(host(const ReminderSettings(), (_) {}));
+      expect(find.text('No reminder right now'), findsOneWidget);
+      expect(find.text('Reminders are turned off.'), findsOneWidget);
+    });
+
+    testWidgets('turning the switch on reports enabled settings', (tester) async {
+      ReminderSettings? changed;
+      await tester.pumpWidget(host(const ReminderSettings(), (s) => changed = s));
+      await tester.tap(find.text('Daily check in reminder'));
+      expect(changed?.enabled, isTrue);
+    });
+
+    testWidgets('tapping a weekday removes it', (tester) async {
+      ReminderSettings? changed;
+      await tester.pumpWidget(host(const ReminderSettings(), (s) => changed = s));
+      await tester.tap(find.widgetWithText(FilterChip, 'W'));
+      expect(changed?.days.contains(3), isFalse);
+    });
   });
 }
