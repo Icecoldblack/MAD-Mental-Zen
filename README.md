@@ -49,10 +49,10 @@ cd functions
 npm install
 npm test
 cd ..
-firebase emulators:start --only auth,firestore,functions,storage --project demo-mental-zen
+firebase emulators:start --only auth,firestore,functions,storage --project mental-zen-baa3f
 ```
 
-In a second terminal: `flutter run --dart-define=USE_EMULATORS=true`. The app then uses the local emulators (Emulator UI at http://localhost:4000). Trigger reminders with http://127.0.0.1:5001/demo-mental-zen/us-central1/runRemindersNow. Sending real push messages from the emulator needs Google credentials, so in the demo the endpoint shows each decision and logs the send attempt.
+In a second terminal: `flutter run --dart-define=USE_EMULATORS=true`. The app then uses the local emulators (Emulator UI at http://localhost:4000). Use the real project id so the app and the functions share the same emulator data. Emulator data is separate from your live data, so sign up again inside the emulator. Trigger reminders with http://127.0.0.1:5001/mental-zen-baa3f/us-central1/runRemindersNow. Sending real push messages from the emulator needs Google credentials, so in the demo the endpoint shows each decision and logs the send attempt.
 
 ## Security rules tests
 
