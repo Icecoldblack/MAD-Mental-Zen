@@ -75,7 +75,13 @@ void main() {
 
     testWidgets('non clinical disclosure is visible', (tester) async {
       await tester.pumpWidget(host());
-      await tester.scrollUntilVisible(find.textContaining('not a medical or crisis service'), 200);
+      // The screen has two scrollables (the chip row and the list), so drag
+      // the list itself instead of letting the tester guess which to scroll.
+      await tester.dragUntilVisible(
+        find.textContaining('not a medical or crisis service'),
+        find.byType(ListView),
+        const Offset(0, -300),
+      );
       expect(find.textContaining('not a medical or crisis service'), findsOneWidget);
     });
   });
