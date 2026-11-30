@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {
   "firestore": {
     "rules": "firestore.rules",
@@ -39,3 +40,6 @@
     }
   ]
 }
+=======
+{"firestore":{"rules":"firestore.rules","indexes":"firestore.indexes.json"},"storage":{"rules":"storage.rules"},"emulators":{"auth":{"port":9099},"firestore":{"port":8080},"storage":{"port":9199},"ui":{"enabled":true}},"flutter":{"platforms":{"android":{"default":{"projectId":"mental-zen-baa3f","appId":"1:74195018398:android:079cf11369da9040ee118f","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"mental-zen-baa3f","configurations":{"android":"1:74195018398:android:079cf11369da9040ee118f","ios":"1:74195018398:ios:c8b29370c1f67c26ee118f","macos":"1:74195018398:ios:c8b29370c1f67c26ee118f","web":"1:74195018398:web:eed6e895c50b1a9fee118f","windows":"1:74195018398:web:b9c556defc56d69aee118f"}}}}}}
+>>>>>>> Stashed changes
