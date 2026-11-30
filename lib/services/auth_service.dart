@@ -29,6 +29,12 @@ class AuthService {
       _auth.sendPasswordResetEmail(email: email.trim());
 
   Future<void> signInWithGoogle() async {
+    if (kIsWeb) {
+      // On web, Firebase opens the Google popup itself; no client ID needed.
+      await _auth.signInWithPopup(GoogleAuthProvider());
+      await Analytics.login('google');
+      return;
+    }
     final account = await GoogleSignIn().signIn();
     if (account == null) return; // user cancelled
     final tokens = await account.authentication;
@@ -41,7 +47,7 @@ class AuthService {
   }
 
   Future<void> signOut() async {
-    await GoogleSignIn().signOut();
+    if (!kIsWeb) await GoogleSignIn().signOut();
     await _auth.signOut();
   }
 
@@ -59,6 +65,11 @@ class AuthService {
           return 'An account already exists for that email.';
         case 'weak-password':
           return 'Password must be at least 6 characters.';
+        case 'popup-closed-by-user':
+        case 'cancelled-popup-request':
+          return 'Google sign in was cancelled.';
+        case 'popup-blocked':
+          return 'Your browser blocked the Google popup. Allow popups and try again.';
         case 'network-request-failed':
           return 'No connection. Check your internet and try again.';
       }
