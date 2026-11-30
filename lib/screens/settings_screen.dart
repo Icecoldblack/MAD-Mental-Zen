@@ -1,14 +1,18 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../data/providers.dart';
+import '../data/sample_data.dart';
 import '../services/auth_service.dart';
 
 /// Screen 10: Settings / privacy. Export and delete data come in #12.
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final user = AuthService.instance.currentUser;
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
@@ -29,6 +33,25 @@ class SettingsScreen extends StatelessWidget {
             title: const Text('Sign out'),
             onTap: () => AuthService.instance.signOut(),
           ),
+          if (kDebugMode) ...[
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.science_outlined),
+              title: const Text('Add sample moods (debug only)'),
+              subtitle: const Text('Fills the last 2 weeks so Trends has data to show'),
+              onTap: () async {
+                final messenger = ScaffoldMessenger.of(context);
+                final uid = ref.read(uidProvider).valueOrNull;
+                if (uid == null) return;
+                try {
+                  final n = await addSampleMoods(ref.read(moodRepositoryProvider), uid);
+                  messenger.showSnackBar(SnackBar(content: Text('Added $n sample moods. Open Trends.')));
+                } catch (_) {
+                  messenger.showSnackBar(const SnackBar(content: Text('Could not add sample moods.')));
+                }
+              },
+            ),
+          ],
         ],
       ),
     );
