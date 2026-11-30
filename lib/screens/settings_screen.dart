@@ -7,6 +7,7 @@ import '../data/providers.dart';
 import '../data/sample_data.dart';
 import '../services/auth_service.dart';
 import '../services/crash_reporting.dart';
+import '../services/emulators.dart';
 
 /// Screen 10: Settings / privacy. Export and delete data come in #12.
 class SettingsScreen extends ConsumerWidget {
@@ -33,6 +34,14 @@ class SettingsScreen extends ConsumerWidget {
             leading: const Icon(Icons.logout),
             title: const Text('Sign out'),
             onTap: () => AuthService.instance.signOut(),
+          ),
+          const Divider(),
+          ListTile(
+            leading: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
+            title: Text('Delete all my data',
+                style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            subtitle: const Text('Removes every entry, mood, setting and your account'),
+            onTap: () => _confirmDeleteAll(context),
           ),
           if (kDebugMode) ...[
             const Divider(),
@@ -81,5 +90,39 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+Future<void> _confirmDeleteAll(BuildContext context) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: const Text('Delete all your data?'),
+      content: const Text(
+        'This permanently deletes every journal entry, mood check in, reminder setting, '
+        'saved resource and your account. This cannot be undone.',
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: Theme.of(c).colorScheme.error),
+          onPressed: () => Navigator.pop(c, true),
+          child: const Text('Delete everything'),
+        ),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  try {
+    await AuthService.instance.deleteAllMyData();
+    messenger.showSnackBar(const SnackBar(content: Text('All your data was deleted.')));
+  } catch (e) {
+    messenger.showSnackBar(SnackBar(
+      content: Text(useEmulators
+          ? 'Could not delete your data. Try again.'
+          : 'Deleting data runs on a Cloud Function. Start the app with the emulators '
+              '(see README) to use it.'),
+    ));
   }
 }

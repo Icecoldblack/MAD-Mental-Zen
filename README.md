@@ -31,6 +31,29 @@ Users log one mood check in per day, write private journal entries, view mood tr
 flutter test
 ```
 
+## Cloud Functions (Firebase emulator)
+
+The project is on the free **Spark** plan, which cannot deploy Cloud Functions or use Cloud Storage, so those run on the **Firebase Local Emulator Suite**. This is disclosed here and in the demo. The function code is complete and unit tested.
+
+| Function | Trigger | What it does |
+|---|---|---|
+| `onMoodWrite` | Firestore write to `users/{uid}/moods/{day}` | Recomputes the check in streak on the server and stores it at `users/{uid}.stats` |
+| `sendDailyReminders` | Schedule, every 15 minutes | Sends each user's check in reminder through FCM when the rules allow (time, weekdays, quiet hours, daily cap, skip if already logged) |
+| `deleteUserData` | Callable from Settings | Deletes all of a user's Firestore data, photos and Auth account |
+| `runRemindersNow` | HTTP, emulator only | Runs the reminder pass now and returns every decision for the demo |
+
+Run everything locally:
+
+```
+cd functions
+npm install
+npm test
+cd ..
+firebase emulators:start --only auth,firestore,functions,storage --project demo-mental-zen
+```
+
+In a second terminal: `flutter run --dart-define=USE_EMULATORS=true`. The app then uses the local emulators (Emulator UI at http://localhost:4000). Trigger reminders with http://127.0.0.1:5001/demo-mental-zen/us-central1/runRemindersNow. Sending real push messages from the emulator needs Google credentials, so in the demo the endpoint shows each decision and logs the send attempt.
+
 ## Security rules tests
 
 Firestore and Storage rules are tested against the local emulators (needs Java 11+ and the Firebase CLI):

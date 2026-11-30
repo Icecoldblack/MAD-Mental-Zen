@@ -1,3 +1,4 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -49,6 +50,13 @@ class AuthService {
   Future<void> signOut() async {
     if (!kIsWeb) await GoogleSignIn().signOut();
     await _auth.signOut();
+  }
+
+  /// Deletes every journal entry, mood, setting and photo, then the account,
+  /// through the deleteUserData Cloud Function (#12).
+  Future<void> deleteAllMyData() async {
+    await FirebaseFunctions.instance.httpsCallable('deleteUserData').call<void>();
+    await signOut();
   }
 
   /// Turns Firebase error codes into short messages for the UI.
