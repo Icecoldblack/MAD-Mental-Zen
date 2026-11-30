@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/providers.dart';
-import '../models/mood.dart';
 import '../models/trends.dart';
 
 /// Screen 7: Trends (#10). 7 or 30 day mood chart with gaps for missed days,
@@ -99,7 +98,8 @@ class TrendsView extends StatelessWidget {
           if (trends.lowDaysByTag.isEmpty)
             const Text('No low days with tags in this range.')
           else
-            for (final e in trends.lowDaysByTag) _TagBar(tag: e.key, count: e.value, max: trends.lowDaysByTag.first.value),
+            for (final e in trends.lowDaysByTag)
+              _TagBar(tag: e.key, count: e.value, max: trends.lowDaysByTag.first.value),
         ],
         const SizedBox(height: 24),
         const Card(
@@ -180,7 +180,11 @@ class MoodChartPainter extends CustomPainter {
         continue;
       }
       final p = Offset(x(i), y(v));
-      path == null ? path = (Path()..moveTo(p.dx, p.dy)) : path.lineTo(p.dx, p.dy);
+      if (path == null) {
+        path = Path()..moveTo(p.dx, p.dy);
+      } else {
+        path.lineTo(p.dx, p.dy);
+      }
       canvas.drawCircle(p, series.length > 10 ? 3 : 5, dot);
     }
     if (path != null) canvas.drawPath(path, linePaint);
@@ -189,6 +193,3 @@ class MoodChartPainter extends CustomPainter {
   @override
   bool shouldRepaint(MoodChartPainter old) => old.series != series || old.line != line;
 }
-
-/// Shown for a mood label in tests and screen readers.
-String moodLabel(int score) => Mood.labels[score] ?? '';
