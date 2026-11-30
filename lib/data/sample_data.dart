@@ -5,8 +5,8 @@ import 'mood_repository.dart';
 /// Trends chart can be demoed (#10). Never shown in release builds.
 /// Leaves out two days on purpose so the chart shows gaps.
 Future<int> addSampleMoods(MoodRepository repo, String uid, {int days = 14}) async {
-  const scores = [4, 3, 2, 3, 4, 5, 2, 1, 3, 4, 4, 2, 3, 5];
-  const tags = [
+  const scores = <int>[4, 3, 2, 3, 4, 5, 2, 1, 3, 4, 4, 2, 3, 5];
+  const tags = <List<String>>[
     ['Social'], ['School'], ['School', 'Sleep'], ['Work'], [], ['Social'], ['School'],
     ['Sleep', 'School'], ['Work'], ['Social'], [], ['School'], ['Sleep'], ['Social'],
   ];
