@@ -86,15 +86,19 @@ class _EntryEditorScreenState extends ConsumerState<EntryEditorScreen> {
       _entry = next;
       _error = null;
     } on ArgumentError {
-      if (mounted) setState(() {
-        _status = SyncState.error;
-        _error = 'Entry is too long to save.';
-      });
+      if (mounted) {
+        setState(() {
+          _status = SyncState.error;
+          _error = 'Entry is too long to save.';
+        });
+      }
     } catch (_) {
-      if (mounted) setState(() {
-        _status = SyncState.error;
-        _error = 'Could not save. Your text is still here, try again.';
-      });
+      if (mounted) {
+        setState(() {
+          _status = SyncState.error;
+          _error = 'Could not save. Your text is still here, try again.';
+        });
+      }
     }
   }
 
