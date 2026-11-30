@@ -13,8 +13,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   setUpCrashReporting();
-  MessagingService.start();
   runApp(const ProviderScope(child: MentalZenApp()));
+  // Start after the first frame so notification taps can navigate.
+  WidgetsBinding.instance.addPostFrameCallback((_) => MessagingService.start());
 }
 
 class MentalZenApp extends ConsumerWidget {
