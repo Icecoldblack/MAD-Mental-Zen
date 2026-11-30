@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../models/entry.dart';
 import '../models/mood.dart';
+import 'entry_repository.dart';
 import 'mood_repository.dart';
 
 /// Current signed in user id, or null.
@@ -40,3 +42,12 @@ int currentStreak(List<Mood> moods, DateTime today) {
   }
   return streak;
 }
+
+final entryRepositoryProvider = Provider<EntryRepository>((ref) => FirestoreEntryRepository());
+
+/// All journal entries, newest first (#6).
+final entriesProvider = StreamProvider<List<JournalEntry>>((ref) {
+  final uid = ref.watch(uidProvider).valueOrNull;
+  if (uid == null) return Stream.value(const []);
+  return ref.watch(entryRepositoryProvider).watchAll(uid);
+});
