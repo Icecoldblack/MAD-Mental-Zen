@@ -31,6 +31,17 @@ Users log one mood check in per day, write private journal entries, view mood tr
 flutter test
 ```
 
+## Security rules tests
+
+Firestore and Storage rules are tested against the local emulators (needs Java 11+ and the Firebase CLI):
+
+```
+npm --prefix rules-tests install
+firebase emulators:exec --only firestore,storage --project demo-mental-zen "npm --prefix rules-tests test"
+```
+
+They cover the owner path, another user, signed out users, invalid scores and dates, length limits, unknown collections, and Storage file type and size limits.
+
 ## Project tracking
 
 Work is tracked in GitHub Issues (#1 to #19). Commits reference their issue number.

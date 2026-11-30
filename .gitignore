@@ -22,3 +22,4 @@ ios/Runner/GoogleService-Info.plist
 lib/firebase_options.dart
 *.keystore
 key.properties
+rules-tests/node_modules/
