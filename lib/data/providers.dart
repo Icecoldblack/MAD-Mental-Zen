@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/entry.dart';
 import '../models/mood.dart';
 import 'entry_repository.dart';
+import 'favorites_repository.dart';
 import 'mood_repository.dart';
 
 /// Current signed in user id, or null.
@@ -50,4 +51,14 @@ final entriesProvider = StreamProvider<List<JournalEntry>>((ref) {
   final uid = ref.watch(uidProvider).valueOrNull;
   if (uid == null) return Stream.value(const []);
   return ref.watch(entryRepositoryProvider).watchAll(uid);
+});
+
+final favoritesRepositoryProvider =
+    Provider<FavoritesRepository>((ref) => FirestoreFavoritesRepository());
+
+/// Ids of resources the user saved (#9).
+final favoritesProvider = StreamProvider<Set<String>>((ref) {
+  final uid = ref.watch(uidProvider).valueOrNull;
+  if (uid == null) return Stream.value(const {});
+  return ref.watch(favoritesRepositoryProvider).watch(uid);
 });
