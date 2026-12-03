@@ -42,7 +42,7 @@ The project is on the free **Spark** plan, which cannot deploy Cloud Functions o
 | `deleteUserData` | Callable from Settings | Deletes all of a user's Firestore data, photos and Auth account |
 | `runRemindersNow` | HTTP, emulator only | Runs the reminder pass now and returns every decision for the demo |
 
-Run everything locally:
+Run everything locally (if the Functions emulator says "Timeout after 10000", run `set FUNCTIONS_DISCOVERY_TIMEOUT=60` in the same window first):
 
 ```
 cd functions
