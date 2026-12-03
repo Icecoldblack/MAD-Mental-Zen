@@ -2,11 +2,24 @@
 // Runs on the Firebase emulator: the project is on the free Spark plan,
 // which cannot deploy functions. See README "Cloud Functions".
 
-const { initializeApp } = require('firebase-admin/app');
-const { getAuth } = require('firebase-admin/auth');
-const { FieldValue, getFirestore } = require('firebase-admin/firestore');
-const { getMessaging } = require('firebase-admin/messaging');
-const { getStorage } = require('firebase-admin/storage');
+// firebase-admin is loaded lazily (on first use, not at startup) so the
+// emulator can read the function list quickly, even on slow disks.
+let _admin;
+function admin() {
+  if (!_admin) {
+    const { initializeApp } = require('firebase-admin/app');
+    initializeApp();
+    const { FieldValue, getFirestore } = require('firebase-admin/firestore');
+    _admin = {
+      db: getFirestore(),
+      FieldValue,
+      auth: () => require('firebase-admin/auth').getAuth(),
+      messaging: () => require('firebase-admin/messaging').getMessaging(),
+      storage: () => require('firebase-admin/storage').getStorage(),
+    };
+  }
+  return _admin;
+}
 const { onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { HttpsError, onCall, onRequest } = require('firebase-functions/v2/https');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
@@ -14,14 +27,13 @@ const logger = require('firebase-functions/logger');
 
 const { currentStreak, decideReminder, localTime } = require('./lib/reminderRules');
 
-initializeApp();
-const db = getFirestore();
 
 /**
  * 1) onMoodWrite: when a mood is created, changed or deleted, recompute the
  * user's check in streak on the server and store it at users/{uid}.stats.
  */
 exports.onMoodWrite = onDocumentWritten('users/{uid}/moods/{day}', async (event) => {
+  const { db, FieldValue } = admin();
   const { uid } = event.params;
   const snap = await db.collection(`users/${uid}/moods`).select().get();
   const keys = snap.docs.map((d) => d.id);
@@ -36,6 +48,7 @@ exports.onMoodWrite = onDocumentWritten('users/{uid}/moods/{day}', async (event)
 
 /** Shared reminder pass used by the schedule and the emulator test endpoint. */
 async function runReminderPass(nowUtc = new Date()) {
+  const { db, FieldValue, messaging } = admin();
   const settingsDocs = await db.collectionGroup('reminders').where('enabled', '==', true).get();
   const results = [];
 
@@ -51,7 +64,7 @@ async function runReminderPass(nowUtc = new Date()) {
     let delivered = 0;
     if (decision.send && Array.isArray(s.tokens) && s.tokens.length) {
       try {
-        const res = await getMessaging().sendEachForMulticast({
+        const res = await messaging().sendEachForMulticast({
           tokens: s.tokens,
           notification: {
             title: 'Time for your daily check in',
@@ -111,14 +124,15 @@ exports.runRemindersNow = onRequest(async (req, res) => {
 exports.deleteUserData = onCall(async (request) => {
   const uid = request.auth?.uid;
   if (!uid) throw new HttpsError('unauthenticated', 'Sign in first.');
+  const { db, auth, storage } = admin();
 
   await db.recursiveDelete(db.doc(`users/${uid}`));
   try {
-    await getStorage().bucket().deleteFiles({ prefix: `users/${uid}/` });
+    await storage().bucket().deleteFiles({ prefix: `users/${uid}/` });
   } catch (e) {
     logger.warn('Storage cleanup skipped', { uid, error: e.message });
   }
-  await getAuth().deleteUser(uid);
+  await auth().deleteUser(uid);
   logger.info('Deleted user data', { uid });
   return { deleted: true };
 });
