@@ -29,6 +29,12 @@ void main() {
       expect(JournalEntry(id: 'g', body: 'hi').isEmpty, isFalse);
     });
 
+    test('copyWith keeps the photo unless it is cleared', () {
+      final e = JournalEntry(id: 'p', title: 'T', imageUrl: 'https://x/p.jpg');
+      expect(e.copyWith(body: 'new').imageUrl, 'https://x/p.jpg');
+      expect(e.copyWith(clearImage: true).imageUrl, isNull);
+    });
+
     test('round trips through a Firestore map', () {
       final e = JournalEntry(id: 'h', title: 'T', body: 'B', moodScore: 4);
       final back = JournalEntry.fromMap('h', e.toMap());

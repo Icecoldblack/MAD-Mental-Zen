@@ -31,15 +31,16 @@ Users log one mood check in per day, write private journal entries, view mood tr
 flutter test
 ```
 
-## Cloud Functions (Firebase emulator)
+## Cloud Functions and Storage (Firebase emulator)
 
-The project is on the free **Spark** plan, which cannot deploy Cloud Functions or use Cloud Storage, so those run on the **Firebase Local Emulator Suite**. This is disclosed here and in the demo. The function code is complete and unit tested.
+The project is on the free **Spark** plan, which cannot deploy Cloud Functions or create a Cloud Storage bucket, so Functions and journal photos run on the **Firebase Local Emulator Suite**. This is disclosed here and in the demo. The function code is complete and unit tested.
 
 | Function | Trigger | What it does |
 |---|---|---|
 | `onMoodWrite` | Firestore write to `users/{uid}/moods/{day}` | Recomputes the check in streak on the server and stores it at `users/{uid}.stats` |
 | `sendDailyReminders` | Schedule, every 15 minutes | Sends each user's check in reminder through FCM when the rules allow (time, weekdays, quiet hours, daily cap, skip if already logged) |
 | `deleteUserData` | Callable from Settings | Deletes all of a user's Firestore data, photos and Auth account |
+| Journal photos (#8) | Cloud Storage emulator | Upload with a progress bar to `users/{uid}/entries/{id}.jpg`; rules allow owner only, images only, under 5 MB |
 | `runRemindersNow` | HTTP, emulator only | Runs the reminder pass now and returns every decision for the demo |
 
 Run everything locally (if the Functions emulator says "Timeout after 10000", run `set FUNCTIONS_DISCOVERY_TIMEOUT=60` in the same window first):
