@@ -22,6 +22,8 @@ dependencies:
   firebase_crashlytics: ^6.1.0
   firebase_messaging: ^17.1.0
   cloud_functions: ^7.1.0
+  firebase_storage: ^14.1.0
+  image_picker: ^1.1.2
 
 dev_dependencies:
   flutter_test:

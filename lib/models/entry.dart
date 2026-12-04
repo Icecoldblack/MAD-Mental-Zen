@@ -41,13 +41,19 @@ class JournalEntry {
     return title.toLowerCase().contains(q) || body.toLowerCase().contains(q);
   }
 
-  JournalEntry copyWith({String? title, String? body, int? moodScore, String? imageUrl}) =>
+  JournalEntry copyWith({
+    String? title,
+    String? body,
+    int? moodScore,
+    String? imageUrl,
+    bool clearImage = false,
+  }) =>
       JournalEntry(
         id: id,
         title: title ?? this.title,
         body: body ?? this.body,
         moodScore: moodScore ?? this.moodScore,
-        imageUrl: imageUrl ?? this.imageUrl,
+        imageUrl: clearImage ? null : (imageUrl ?? this.imageUrl),
         createdAt: createdAt,
         updatedAt: DateTime.now(),
       );

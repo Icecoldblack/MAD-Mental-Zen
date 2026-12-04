@@ -8,6 +8,7 @@ import '../services/remote_config_service.dart';
 import '../ai/prompt_engine.dart';
 import 'entry_repository.dart';
 import 'favorites_repository.dart';
+import 'photo_repository.dart';
 import 'prompt_feedback_repository.dart';
 import 'reminder_repository.dart';
 import 'mood_repository.dart';
@@ -98,3 +99,5 @@ final reminderSettingsProvider = StreamProvider<ReminderSettings>((ref) {
   if (uid == null) return Stream.value(const ReminderSettings());
   return ref.watch(reminderRepositoryProvider).watch(uid);
 });
+
+final photoRepositoryProvider = Provider<PhotoRepository>((ref) => PhotoRepository());
