@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
+import '../theme.dart';
 
 /// Screen 2: Sign in / sign up with email or Google, plus password reset (#2).
 class SignInScreen extends StatefulWidget {
@@ -65,63 +66,144 @@ class _SignInScreenState extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(_creating ? 'Create account' : 'Sign in')),
-      body: SafeArea(
-        child: Form(
-          key: _form,
-          child: ListView(
-            padding: const EdgeInsets.all(24),
-            children: [
-              TextFormField(
-                controller: _email,
-                keyboardType: TextInputType.emailAddress,
-                autofillHints: const [AutofillHints.email],
-                decoration: const InputDecoration(labelText: 'Email'),
-                validator: (v) =>
-                    (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _password,
-                obscureText: true,
-                autofillHints: const [AutofillHints.password],
-                decoration: const InputDecoration(labelText: 'Password'),
-                validator: (v) =>
-                    (v == null || v.length < 6) ? 'At least 6 characters' : null,
-              ),
-              if (!_creating)
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(onPressed: _busy ? null : _reset, child: const Text('Forgot password?')),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Palette.cream, Palette.peach],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Column(
+                  children: [
+                    // Brand header
+                    Container(
+                      width: 84,
+                      height: 84,
+                      decoration: const BoxDecoration(color: Palette.deep, shape: BoxShape.circle),
+                      child: const Icon(Icons.spa, size: 44, color: Palette.cream),
+                    ),
+                    const SizedBox(height: 16),
+                    Text('Mental Zen',
+                        style: text.headlineLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: Palette.deep,
+                        )),
+                    const SizedBox(height: 6),
+                    Text('Your private space to check in and reflect',
+                        textAlign: TextAlign.center,
+                        style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant)),
+                    const SizedBox(height: 28),
+
+                    // Form card
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Form(
+                          key: _form,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(_creating ? 'Create your account' : 'Welcome back',
+                                  style: text.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+                              const SizedBox(height: 16),
+                              TextFormField(
+                                controller: _email,
+                                keyboardType: TextInputType.emailAddress,
+                                autofillHints: const [AutofillHints.email],
+                                decoration: const InputDecoration(
+                                  labelText: 'Email',
+                                  prefixIcon: Icon(Icons.mail_outline),
+                                ),
+                                validator: (v) =>
+                                    (v == null || !v.contains('@')) ? 'Enter a valid email' : null,
+                              ),
+                              const SizedBox(height: 14),
+                              TextFormField(
+                                controller: _password,
+                                obscureText: true,
+                                autofillHints: const [AutofillHints.password],
+                                decoration: const InputDecoration(
+                                  labelText: 'Password',
+                                  prefixIcon: Icon(Icons.lock_outline),
+                                ),
+                                validator: (v) =>
+                                    (v == null || v.length < 6) ? 'At least 6 characters' : null,
+                              ),
+                              if (!_creating)
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: TextButton(
+                                    onPressed: _busy ? null : _reset,
+                                    child: const Text('Forgot password?'),
+                                  ),
+                                ),
+                              if (_error != null)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 8),
+                                  child: Text(_error!, style: TextStyle(color: scheme.error)),
+                                ),
+                              const SizedBox(height: 8),
+                              FilledButton(
+                                onPressed: _busy ? null : _submit,
+                                child: _busy
+                                    ? const SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                      )
+                                    : Text(_creating ? 'Create account' : 'Sign in'),
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                children: [
+                                  const Expanded(child: Divider()),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                                    child: Text('or', style: TextStyle(color: scheme.onSurfaceVariant)),
+                                  ),
+                                  const Expanded(child: Divider()),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              OutlinedButton.icon(
+                                onPressed: _busy ? null : () => _run(AuthService.instance.signInWithGoogle),
+                                icon: const Icon(Icons.login),
+                                label: const Text('Continue with Google'),
+                                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: () => setState(() {
+                        _creating = !_creating;
+                        _error = null;
+                      }),
+                      child: Text(_creating ? 'Have an account? Sign in' : 'New here? Create an account'),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'A self reflection tool, not a medical service. In crisis? Call or text 988.',
+                      textAlign: TextAlign.center,
+                      style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                  ],
                 ),
-              if (_error != null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-                ),
-              const SizedBox(height: 8),
-              FilledButton(
-                onPressed: _busy ? null : _submit,
-                child: _busy
-                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(_creating ? 'Create account' : 'Sign in'),
               ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: _busy ? null : () => _run(AuthService.instance.signInWithGoogle),
-                icon: const Icon(Icons.login),
-                label: const Text('Continue with Google'),
-                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-              ),
-              TextButton(
-                onPressed: () => setState(() {
-                  _creating = !_creating;
-                  _error = null;
-                }),
-                child: Text(_creating ? 'Have an account? Sign in' : 'New here? Create an account'),
-              ),
-            ],
+            ),
           ),
         ),
       ),

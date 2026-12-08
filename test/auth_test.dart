@@ -30,8 +30,20 @@ void main() {
   });
 
   group('SignInScreen validation', () {
-    Future<void> pump(WidgetTester tester) =>
-        tester.pumpWidget(const MaterialApp(home: SignInScreen()));
+    Future<void> pump(WidgetTester tester) async {
+      // Phone sized screen so the whole sign in layout fits.
+      tester.view.physicalSize = const Size(430, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const MaterialApp(home: SignInScreen()));
+    }
+
+    testWidgets('shows the Mental Zen name and tagline', (tester) async {
+      await pump(tester);
+      expect(find.text('Mental Zen'), findsOneWidget);
+      expect(find.text('Your private space to check in and reflect'), findsOneWidget);
+      expect(find.text('Welcome back'), findsOneWidget);
+    });
 
     testWidgets('empty form shows both field errors and does not submit', (tester) async {
       await pump(tester);
@@ -63,6 +75,7 @@ void main() {
       await tester.tap(find.text('New here? Create an account'));
       await tester.pump();
       expect(find.widgetWithText(FilledButton, 'Create account'), findsOneWidget);
+      expect(find.text('Create your account'), findsOneWidget);
       expect(find.text('Forgot password?'), findsNothing);
       await tester.tap(find.text('Have an account? Sign in'));
       await tester.pump();
