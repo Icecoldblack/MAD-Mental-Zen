@@ -27,9 +27,14 @@ Users log one mood check in per day, write private journal entries, view mood tr
 
 ## Tests
 
-```
-flutter test
-```
+All suites run automatically on every push (GitHub Actions, see the badge on the Actions tab).
+
+| Suite | What it covers | Run it |
+|---|---|---|
+| Flutter unit and widget tests (`test/`) | Mood model and daily key, streak, trends math, journal model and list, resources and favorites, reminders rules and form, auth messages and sign in form, AI engine, AI evaluation, prompt card, theme contrast, photo upload | `flutter test` |
+| End to end (`integration_test/`) | Sign up, log a mood, see it on Home, write an entry, search, delete, on a real device against the emulators | `flutter test integration_test --dart-define=USE_EMULATORS=true` (with emulators running) |
+| Security rules (`rules-tests/`) | Owner, other user, signed out, invalid scores and dates, length limits, unknown collections, Storage type and size | see Security rules tests below |
+| Cloud Functions (`functions/test/`) | Reminder decisions, quiet hours, time zones, streak | `cd functions && npm test` |
 
 ## Cloud Functions and Storage (Firebase emulator)
 
