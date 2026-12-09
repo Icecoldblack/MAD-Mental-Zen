@@ -8,7 +8,7 @@ Users log one mood check in per day, write private journal entries with optional
 
 > Mental Zen is a self reflection tool, not a medical or diagnostic service. If you are in crisis, call or text **988**.
 
-**Demo video:** _add link_ · **Slides:** [Mental Zen deck](https://claude.ai/artifact/GkTvvax7VRc1rsFZfasfSw) · **APK:** _add link to release_
+**Demo video:** _add link_ · **Slides:** [Mental Zen deck](https://claude.ai/artifact/GkTvvax7VRc1rsFZfasfSw) · **APK:** [Mental Zen v1.0 release](https://github.com/Icecoldblack/MAD-Mental-Zen/releases/tag/v1.0)
 
 ## Features
 
